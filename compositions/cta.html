@@ -1,0 +1,347 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060913;
+      font-family: "Inter", sans-serif;
+      color: #ffffff;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(163, 255, 18, 0.22) 0%, rgba(6, 9, 19, 0) 54%),
+        radial-gradient(circle at 50% 68%, rgba(0, 229, 255, 0.18) 0%, rgba(6, 9, 19, 0) 48%),
+        linear-gradient(180deg, #070d16 0%, #050811 100%);
+    }
+
+    .cta-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 54px 54px;
+      opacity: 0.7;
+    }
+
+    .cta-stage {
+      position: absolute;
+      inset: 0;
+    }
+
+    .cta-badge-wrap {
+      position: absolute;
+      top: 292px;
+      left: 120px;
+      right: 120px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(163, 255, 18, 0.5);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #a3ff12;
+      letter-spacing: 0.06em;
+    }
+
+    /* Beat 1: Payoff comparison (0.00s - 3.70s) */
+    .cta-beat1 {
+      position: absolute;
+      top: 392px;
+      left: 120px;
+      width: 840px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cta-payoff-card {
+      width: 800px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.78), 0 0 44px rgba(0, 229, 255, 0.14);
+      padding: 36px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .cta-payoff-hdr {
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.1;
+      text-align: center;
+      letter-spacing: -0.025em;
+    }
+
+    .cta-payoff-hdr span {
+      color: #00e5ff;
+    }
+
+    .cta-stat-grid {
+      display: flex;
+      gap: 18px;
+    }
+
+    .cta-stat {
+      flex: 1;
+      padding: 26px 20px;
+      border-radius: 18px;
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cta-stat.lime {
+      border-color: rgba(163, 255, 18, 0.55);
+      background: rgba(163, 255, 18, 0.08);
+    }
+
+    .cta-stat-val {
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: #a3ff12;
+    }
+
+    .cta-stat-lbl {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+    }
+
+    .cta-zero-banner {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #00e5ff;
+    }
+
+    /* Beat 2: End CTA card (3.70s - 7.35s) */
+    .cta-beat2 {
+      position: absolute;
+      top: 392px;
+      left: 120px;
+      width: 840px;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .cta-card {
+      width: 800px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.16) 0%, rgba(15, 23, 42, 0.97) 60%);
+      border: 2px solid rgba(163, 255, 18, 0.55);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.82), 0 0 56px rgba(163, 255, 18, 0.18);
+      padding: 46px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .cta-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #00e5ff;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cta-main-line {
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .cta-keyword {
+      display: inline-block;
+      padding: 12px 34px;
+      border-radius: 18px;
+      background: #a3ff12;
+      color: #050811;
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 38px rgba(163, 255, 18, 0.55);
+    }
+
+    .cta-sub {
+      font-size: 32px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .cta-comment-mock {
+      margin-top: 6px;
+      width: 100%;
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+    }
+
+    .cta-send-btn {
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: #00e5ff;
+      color: #050811;
+      font-weight: 700;
+    }
+
+    .cta-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1080px;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(5, 8, 17, 0) 0%, rgba(5, 8, 17, 0.5) 45%, rgba(5, 8, 17, 0.65) 100%);
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div class="cta-bg" data-layout-ignore></div>
+    <div class="cta-grid" data-layout-ignore></div>
+
+    <div id="cta-stage" class="cta-stage">
+      <div class="cta-badge-wrap">
+        <div id="cta-badge" class="cta-badge">
+          <span>PAYOFF · REELS STUDIO</span>
+        </div>
+      </div>
+
+      <!-- Beat 1 (0.00s - 3.70s): Same studio quality, zero timeline dragging -->
+      <div id="cta-beat1" class="cta-beat1">
+        <div id="cta-payoff-card" class="cta-payoff-card">
+          <div class="cta-payoff-hdr">
+            Same <span>Studio Quality</span>
+          </div>
+          <div class="cta-stat-grid">
+            <div class="cta-stat">
+              <div class="cta-stat-val" style="color:#00e5ff">1080p</div>
+              <div class="cta-stat-lbl">Vertical MP4</div>
+            </div>
+            <div class="cta-stat lime">
+              <div class="cta-stat-val">0</div>
+              <div class="cta-stat-lbl">Timeline Dragging</div>
+            </div>
+          </div>
+          <div id="cta-zero-banner" class="cta-zero-banner">
+            STYLE SHEET + WHISPER + HYPERFRAMES
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 2 (3.70s - 7.35s): End CTA -->
+      <div id="cta-beat2" class="cta-beat2">
+        <div id="cta-card" class="cta-card">
+          <div class="cta-eyebrow">WANT THE EXACT WORKFLOW?</div>
+          <div class="cta-main-line">Comment</div>
+          <div id="cta-keyword" class="cta-keyword">'STUDIO'</div>
+          <div class="cta-sub">for the setup prompt</div>
+          <div id="cta-comment-mock" class="cta-comment-mock">
+            <span style="color:#e2e8f0">Add a comment... <strong style="color:#a3ff12">STUDIO</strong></span>
+            <span class="cta-send-btn">SEND ↗</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-scrim" data-layout-ignore></div>
+  </div>
+
+  <script>
+    // Local clock: 0.00s = global 27.05s, duration = 7.35s (ends 34.40s)
+    // "Same studio quality" = 0.22s, "zero timeline dragging" = 1.89s, "Comment STUDIO" = 3.95s
+    const tl = gsap.timeline({ paused: true });
+
+    // Fast 0.15s slide-up arrival + badge pop
+    tl.fromTo(
+      "#cta-stage",
+      { y: 120, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.15, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#cta-badge",
+      { scale: 0.85 },
+      { scale: 1, duration: 0.12, ease: "back.out(1.7)" },
+      0.06
+    );
+    tl.fromTo("#cta-payoff-card", { scale: 1 }, { scale: 1.05, duration: 1.68, ease: "none" }, 0.15);
+
+    // Punch-in on "zero timeline dragging" (1.85s)
+    tl.to("#cta-payoff-card", { scale: 1.08, duration: 0.14, ease: "back.out(1.5)" }, 1.85);
+    tl.fromTo(
+      "#cta-zero-banner",
+      { scale: 0.9 },
+      { scale: 1.03, duration: 0.12, ease: "back.out(1.7)" },
+      1.92
+    );
+    tl.to("#cta-zero-banner", { scale: 1, duration: 0.16, ease: "power2.out" }, 2.12);
+
+    // Hard cut to End CTA at 3.70s ("Comment STUDIO if you want the exact setup prompt")
+    tl.set("#cta-beat1", { autoAlpha: 0 }, 3.7);
+    tl.set("#cta-beat2", { autoAlpha: 1 }, 3.7);
+    tl.fromTo(
+      "#cta-card",
+      { scale: 0.88, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(1.5)" },
+      3.72
+    );
+    tl.fromTo(
+      "#cta-keyword",
+      { scale: 0.82 },
+      { scale: 1.06, duration: 0.14, ease: "back.out(1.8)" },
+      4.15
+    );
+    tl.to("#cta-keyword", { scale: 1, duration: 0.18, ease: "power2.out" }, 4.35);
+    tl.fromTo(
+      "#cta-comment-mock",
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.16, ease: "power3.out" },
+      4.55
+    );
+
+    window.__timelines["cta"] = tl;
+    tl.seek(0);
+  </script>
+</template>

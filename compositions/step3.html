@@ -1,0 +1,535 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060913;
+      font-family: "Inter", sans-serif;
+      color: #ffffff;
+    }
+
+    .s3-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(0, 229, 255, 0.22) 0%, rgba(6, 9, 19, 0) 54%),
+        radial-gradient(circle at 20% 70%, rgba(163, 255, 18, 0.14) 0%, rgba(6, 9, 19, 0) 45%),
+        linear-gradient(180deg, #070b17 0%, #050811 100%);
+    }
+
+    .s3-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 54px 54px;
+      opacity: 0.7;
+    }
+
+    .s3-stage {
+      position: absolute;
+      inset: 0;
+    }
+
+    .s3-badge-wrap {
+      position: absolute;
+      top: 292px;
+      left: 120px;
+      right: 120px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .s3-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .s3-badge-step {
+      color: #00e5ff;
+    }
+
+    .s3-card-wrap {
+      position: absolute;
+      top: 392px;
+      left: 120px;
+      width: 840px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .s3-card {
+      width: 800px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.78), 0 0 46px rgba(0, 229, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .s3-bar {
+      height: 52px;
+      padding: 0 22px;
+      background: rgba(2, 6, 23, 0.92);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #94a3b8;
+    }
+
+    .s3-dots {
+      display: flex;
+      gap: 9px;
+    }
+
+    .s3-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .s3-body {
+      position: relative;
+      height: 540px;
+      padding: 28px;
+    }
+
+    .s3-panel {
+      position: absolute;
+      inset: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s3-panel.hidden-start {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Beat 1: Terminal command */
+    .s3-term-box {
+      flex: 1;
+      border-radius: 18px;
+      background: #020617;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .s3-prompt-path {
+      font-size: 19px;
+      color: #64748b;
+    }
+
+    .s3-cmd-line {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .s3-cmd-dollar {
+      color: #a3ff12;
+      margin-right: 12px;
+    }
+
+    .s3-cmd-bin {
+      color: #00e5ff;
+    }
+
+    .s3-cmd-sub {
+      font-size: 20px;
+      color: #94a3b8;
+    }
+
+    .s3-enter-pill {
+      align-self: flex-start;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: rgba(163, 255, 18, 0.16);
+      border: 1px solid rgba(163, 255, 18, 0.55);
+      color: #a3ff12;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* Beat 2: Live render progress HUD */
+    .s3-hud-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .s3-hud-label {
+      font-size: 22px;
+      font-weight: 700;
+      color: #00e5ff;
+    }
+
+    .s3-hud-pct {
+      font-size: 38px;
+      font-weight: 700;
+      color: #a3ff12;
+    }
+
+    .s3-bar-track {
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .s3-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00e5ff 0%, #a3ff12 100%);
+      transform-origin: left center;
+    }
+
+    .s3-logs {
+      border-radius: 16px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 22px 24px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      line-height: 1.75;
+      color: #cbd5e1;
+    }
+
+    .s3-log-ok {
+      color: #a3ff12;
+      font-weight: 700;
+    }
+
+    /* Beat 3: Vertical 1080p MP4 Specs */
+    .s3-spec-layout {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .s3-phone-frame {
+      width: 240px;
+      height: 426px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.18) 0%, rgba(163, 255, 18, 0.12) 100%);
+      border: 2px solid #00e5ff;
+      box-shadow: 0 0 36px rgba(0, 229, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .s3-phone-ratio {
+      font-size: 46px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .s3-phone-res {
+      font-size: 20px;
+      color: #00e5ff;
+      font-weight: 700;
+    }
+
+    .s3-spec-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .s3-spec-chip {
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(30, 41, 59, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .s3-spec-k {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #94a3b8;
+    }
+
+    .s3-spec-v {
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    /* Beat 4: Export Complete Toast */
+    .s3-done-box {
+      flex: 1;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 30%, rgba(163, 255, 18, 0.16) 0%, rgba(2, 6, 23, 0.92) 70%);
+      border: 2px solid rgba(163, 255, 18, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .s3-check-circle {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: rgba(163, 255, 18, 0.18);
+      border: 3px solid #a3ff12;
+      box-shadow: 0 0 36px rgba(163, 255, 18, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s3-done-title {
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: #a3ff12;
+      letter-spacing: -0.02em;
+    }
+
+    .s3-done-file {
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #00e5ff;
+    }
+
+    .s3-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1080px;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(5, 8, 17, 0) 0%, rgba(5, 8, 17, 0.5) 45%, rgba(5, 8, 17, 0.65) 100%);
+      pointer-events: none;
+    }
+
+    .s3-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(163, 255, 18, 0.22);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step3" data-width="1080" data-height="1920">
+    <div class="s3-bg" data-layout-ignore></div>
+    <div class="s3-grid" data-layout-ignore></div>
+
+    <div id="s3-stage" class="s3-stage">
+      <div class="s3-badge-wrap">
+        <div id="s3-badge" class="s3-badge">
+          <span class="s3-badge-step">STEP 03</span>
+          <span>npx hyperframes render</span>
+        </div>
+      </div>
+
+      <div class="s3-card-wrap">
+        <div id="s3-card" class="s3-card">
+          <div class="s3-bar">
+            <div class="s3-dots">
+              <span style="background:#ef4444"></span>
+              <span style="background:#f59e0b"></span>
+              <span style="background:#22c55e"></span>
+            </div>
+            <span>reels-studio — bash</span>
+          </div>
+
+          <div class="s3-body">
+            <!-- Beat 1 (0.00s - 2.70s): Terminal command -->
+            <div id="s3-beat1" class="s3-panel">
+              <div class="s3-term-box">
+                <div class="s3-prompt-path">~/reels-studio (main)</div>
+                <div id="s3-cmd" class="s3-cmd-line">
+                  <span class="s3-cmd-dollar">$</span><span class="s3-cmd-bin">npx hyperframes render</span><br />
+                  <span style="color:#cbd5e1">-o export/final.mp4</span>
+                </div>
+                <div class="s3-cmd-sub">Headless Chrome · GSAP · FFmpeg H.264</div>
+                <div id="s3-enter" class="s3-enter-pill">ENTER ↵ RUNNING...</div>
+              </div>
+            </div>
+
+            <!-- Beat 2 (2.70s - 4.85s): Render Pipeline HUD -->
+            <div id="s3-beat2" class="s3-panel hidden-start">
+              <div class="s3-hud-title">
+                <span class="s3-hud-label">HYPERFRAMES RENDERER</span>
+                <span class="s3-hud-pct">100%</span>
+              </div>
+              <div class="s3-bar-track">
+                <div id="s3-bar-fill" class="s3-bar-fill"></div>
+              </div>
+              <div class="s3-logs">
+                <div><span class="s3-log-ok">✓</span> Compiled 5 scenes + Whisper captions</div>
+                <div><span class="s3-log-ok">✓</span> Mixed voice.mp3 (-14 LUFS) + SFX</div>
+                <div><span class="s3-log-ok">✓</span> Captured 1,032 frames @ 30fps</div>
+                <div><span class="s3-log-ok">✓</span> Encoded H.264 + AAC stream</div>
+              </div>
+            </div>
+
+            <!-- Beat 3 (4.85s - 7.05s): Vertical 1080p MP4 Specs -->
+            <div id="s3-beat3" class="s3-panel hidden-start">
+              <div class="s3-spec-layout">
+                <div id="s3-phone" class="s3-phone-frame">
+                  <div class="s3-phone-ratio">9:16</div>
+                  <div class="s3-phone-res">1080 × 1920</div>
+                </div>
+                <div class="s3-spec-grid">
+                  <div id="s3-sp-1" class="s3-spec-chip">
+                    <span class="s3-spec-k">RESOLUTION</span>
+                    <span class="s3-spec-v" style="color:#00e5ff">1080p HD</span>
+                  </div>
+                  <div id="s3-sp-2" class="s3-spec-chip">
+                    <span class="s3-spec-k">FORMAT</span>
+                    <span class="s3-spec-v" style="color:#a3ff12">MP4 · H.264</span>
+                  </div>
+                  <div id="s3-sp-3" class="s3-spec-chip">
+                    <span class="s3-spec-k">FRAME RATE</span>
+                    <span class="s3-spec-v">30 FPS</span>
+                  </div>
+                  <div id="s3-sp-4" class="s3-spec-chip">
+                    <span class="s3-spec-k">AUDIO</span>
+                    <span class="s3-spec-v">-14 LUFS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beat 4 (7.05s - 9.15s): Export Complete -->
+            <div id="s3-beat4" class="s3-panel hidden-start">
+              <div class="s3-done-box">
+                <div id="s3-check" class="s3-check-circle">
+                  <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#A3FF12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div class="s3-done-title">EXPORTED AUTOMATICALLY</div>
+                <div class="s3-done-file">export/automated-reels-3-steps.mp4</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s3-scrim" data-layout-ignore></div>
+    <div id="s3-flash" class="s3-flash" data-layout-ignore></div>
+  </div>
+
+  <script>
+    // Local clock: 0.00s = global 17.90s, duration = 9.15s (ends 27.05s)
+    // 4 crisp beats (~2.2s each) so nothing ever holds static > 3s!
+    const tl = gsap.timeline({ paused: true });
+
+    // Slide-up entrance + badge pop
+    tl.fromTo(
+      "#s3-stage",
+      { y: 120, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.15, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#s3-badge",
+      { scale: 0.85 },
+      { scale: 1, duration: 0.12, ease: "back.out(1.7)" },
+      0.06
+    );
+
+    // Beat 1: Terminal command pop + slow push-in (0.00s - 2.70s)
+    tl.fromTo(
+      "#s3-cmd",
+      { scale: 0.9, opacity: 0.2 },
+      { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(1.5)" },
+      1.2
+    );
+    tl.fromTo(
+      "#s3-enter",
+      { scale: 0.8, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(1.8)" },
+      2.15
+    );
+    tl.set("#s3-card", { scale: 1 }, 0);
+    tl.to("#s3-card", { scale: 1.05, duration: 2.5, ease: "none" }, 0.15);
+
+    // Hard cut to Beat 2 at 2.70s ("with HyperFrames to render a crisp")
+    tl.set("#s3-beat1", { autoAlpha: 0 }, 2.7);
+    tl.set("#s3-beat2", { autoAlpha: 1 }, 2.7);
+    tl.set("#s3-card", { scale: 1.01 }, 2.7);
+    tl.to("#s3-card", { scale: 1.07, duration: 2.1, ease: "none" }, 2.72);
+    tl.fromTo(
+      "#s3-bar-fill",
+      { scaleX: 0.08 },
+      { scaleX: 1, duration: 1.85, ease: "power2.inOut" },
+      2.75
+    );
+
+    // Hard cut to Beat 3 at 4.85s ("vertical 1080p MP4")
+    tl.set("#s3-beat2", { autoAlpha: 0 }, 4.85);
+    tl.set("#s3-beat3", { autoAlpha: 1 }, 4.85);
+    tl.set("#s3-card", { scale: 1 }, 4.85);
+    tl.to("#s3-card", { scale: 1.06, duration: 2.15, ease: "none" }, 4.87);
+    tl.fromTo("#s3-phone", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(1.6)" }, 4.88);
+    tl.fromTo("#s3-sp-1", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(1.6)" }, 4.92);
+    tl.fromTo("#s3-sp-2", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(1.6)" }, 5.06);
+    tl.fromTo("#s3-sp-3", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(1.6)" }, 5.20);
+    tl.fromTo("#s3-sp-4", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(1.6)" }, 5.34);
+
+    // Hard cut to Beat 4 at 7.05s ("automatically.")
+    tl.set("#s3-beat3", { autoAlpha: 0 }, 7.05);
+    tl.set("#s3-beat4", { autoAlpha: 1 }, 7.05);
+    tl.fromTo("#s3-check", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(1.9)" }, 7.08);
+    tl.set("#s3-card", { scale: 1.02 }, 7.05);
+    tl.to("#s3-card", { scale: 1.08, duration: 1.88, ease: "none" }, 7.08);
+
+    // Fast 0.15s slide-up + flash out at 9.00s -> 9.15s
+    tl.to("#s3-stage", { y: -140, opacity: 0, duration: 0.15, ease: "power3.in" }, 8.98);
+    tl.fromTo("#s3-flash", { opacity: 0 }, { opacity: 0.65, duration: 0.08, ease: "power2.out" }, 9.02);
+    tl.to("#s3-flash", { opacity: 0, duration: 0.05, ease: "power2.in" }, 9.1);
+
+    window.__timelines["step3"] = tl;
+    tl.seek(0);
+  </script>
+</template>

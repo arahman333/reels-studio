@@ -1,0 +1,461 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060913;
+      font-family: "Inter", sans-serif;
+      color: #ffffff;
+    }
+
+    .s2-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 24%, rgba(163, 255, 18, 0.18) 0%, rgba(6, 9, 19, 0) 50%),
+        radial-gradient(circle at 25% 62%, rgba(0, 229, 255, 0.16) 0%, rgba(6, 9, 19, 0) 48%),
+        linear-gradient(180deg, #070d18 0%, #050811 100%);
+    }
+
+    .s2-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 54px 54px;
+      opacity: 0.7;
+    }
+
+    .s2-stage {
+      position: absolute;
+      inset: 0;
+    }
+
+    .s2-badge-wrap {
+      position: absolute;
+      top: 292px;
+      left: 120px;
+      right: 120px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .s2-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(163, 255, 18, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .s2-badge-step {
+      color: #a3ff12;
+    }
+
+    .s2-card-wrap {
+      position: absolute;
+      top: 392px;
+      left: 120px;
+      width: 840px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .s2-card {
+      width: 800px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.75), 0 0 42px rgba(163, 255, 18, 0.12);
+      overflow: hidden;
+    }
+
+    .s2-bar {
+      height: 52px;
+      padding: 0 22px;
+      background: rgba(2, 6, 23, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      color: #94a3b8;
+    }
+
+    .s2-bar-active {
+      color: #a3ff12;
+      font-weight: 700;
+    }
+
+    .s2-body {
+      position: relative;
+      height: 540px;
+      padding: 28px;
+    }
+
+    /* Beat 1: Folder drop */
+    .s2-drop-panel {
+      position: absolute;
+      inset: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s2-dropzone {
+      border-radius: 18px;
+      border: 2px dashed rgba(0, 229, 255, 0.48);
+      background: rgba(0, 229, 255, 0.06);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .s2-folder-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      color: #94a3b8;
+    }
+
+    .s2-file-pill {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 28px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(163, 255, 18, 0.6);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .s2-file-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(163, 255, 18, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #a3ff12;
+    }
+
+    .s2-file-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .s2-file-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #00e5ff;
+      margin-top: 4px;
+    }
+
+    .s2-wave-box {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .s2-wave-bars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 6px;
+    }
+
+    .s2-wbar {
+      flex: 1;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #00e5ff 0%, #a3ff12 100%);
+    }
+
+    /* Beat 2: Whisper Word-Level Map */
+    .s2-whisper-panel {
+      position: absolute;
+      inset: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .s2-whisper-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+    }
+
+    .s2-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 4px;
+    }
+
+    .s2-token {
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .s2-token-word {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .s2-token-time {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      color: #00e5ff;
+    }
+
+    .s2-json-strip {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(163, 255, 18, 0.35);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #a3ff12;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .s2-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1080px;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(5, 8, 17, 0) 0%, rgba(5, 8, 17, 0.5) 45%, rgba(5, 8, 17, 0.65) 100%);
+      pointer-events: none;
+    }
+
+    .s2-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 229, 255, 0.22);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step2" data-width="1080" data-height="1920">
+    <div class="s2-bg" data-layout-ignore></div>
+    <div class="s2-grid" data-layout-ignore></div>
+
+    <div id="s2-stage" class="s2-stage">
+      <div class="s2-badge-wrap">
+        <div id="s2-badge" class="s2-badge">
+          <span class="s2-badge-step">STEP 02</span>
+          <span>Whisper Captions</span>
+        </div>
+      </div>
+
+      <div class="s2-card-wrap">
+        <div id="s2-card" class="s2-card">
+          <div class="s2-bar">
+            <span>raw-videos / voice.mp3</span>
+            <span class="s2-bar-active">WHISPER · WORD SYNC</span>
+          </div>
+          <div class="s2-body">
+            <!-- Beat 1: Drop voice.mp3 into folder -->
+            <div id="s2-drop-panel" class="s2-drop-panel">
+              <div class="s2-dropzone">
+                <div class="s2-folder-label" style="display:inline-flex;align-items:center;gap:10px;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                  <span>raw-videos/</span>
+                </div>
+                <div id="s2-file-pill" class="s2-file-pill">
+                  <div class="s2-file-icon">MP3</div>
+                  <div>
+                    <div class="s2-file-name">voice.mp3</div>
+                    <div class="s2-file-meta">-14 LUFS · 33.7s · Dead air trimmed</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s2-wave-box">
+                <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:17px;color:#94a3b8;">
+                  <span>AUDIO STREAM READY</span>
+                  <span style="color:#00e5ff">48 kHz · NORMALIZED</span>
+                </div>
+                <div id="s2-wave-bars" class="s2-wave-bars">
+                  <div class="s2-wbar" style="height:24%"></div>
+                  <div class="s2-wbar" style="height:56%"></div>
+                  <div class="s2-wbar" style="height:82%"></div>
+                  <div class="s2-wbar" style="height:44%"></div>
+                  <div class="s2-wbar" style="height:95%"></div>
+                  <div class="s2-wbar" style="height:68%"></div>
+                  <div class="s2-wbar" style="height:36%"></div>
+                  <div class="s2-wbar" style="height:78%"></div>
+                  <div class="s2-wbar" style="height:90%"></div>
+                  <div class="s2-wbar" style="height:50%"></div>
+                  <div class="s2-wbar" style="height:72%"></div>
+                  <div class="s2-wbar" style="height:88%"></div>
+                  <div class="s2-wbar" style="height:42%"></div>
+                  <div class="s2-wbar" style="height:64%"></div>
+                  <div class="s2-wbar" style="height:84%"></div>
+                  <div class="s2-wbar" style="height:52%"></div>
+                  <div class="s2-wbar" style="height:76%"></div>
+                  <div class="s2-wbar" style="height:30%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beat 2: Whisper mapping every single word -->
+            <div id="s2-whisper-panel" class="s2-whisper-panel">
+              <div class="s2-whisper-hdr">
+                <span style="color:#00e5ff">whisper voice.mp3 --word_timestamps</span>
+                <span style="color:#a3ff12">82 WORDS</span>
+              </div>
+
+              <div class="s2-tokens">
+                <div id="s2-tok-1" class="s2-token">
+                  <span class="s2-token-word">let</span>
+                  <span class="s2-token-time">15.66s → 15.78s</span>
+                </div>
+                <div id="s2-tok-2" class="s2-token">
+                  <span class="s2-token-word">Whisper</span>
+                  <span class="s2-token-time">15.78s → 16.14s</span>
+                </div>
+                <div id="s2-tok-3" class="s2-token">
+                  <span class="s2-token-word">map</span>
+                  <span class="s2-token-time">16.14s → 16.38s</span>
+                </div>
+                <div id="s2-tok-4" class="s2-token">
+                  <span class="s2-token-word">every</span>
+                  <span class="s2-token-time">16.38s → 16.86s</span>
+                </div>
+                <div id="s2-tok-5" class="s2-token">
+                  <span class="s2-token-word">single</span>
+                  <span class="s2-token-time">16.86s → 17.26s</span>
+                </div>
+                <div id="s2-tok-6" class="s2-token">
+                  <span class="s2-token-word">word.</span>
+                  <span class="s2-token-time">17.26s → 17.50s</span>
+                </div>
+              </div>
+
+              <div class="s2-json-strip">
+                <span>assets/transcript/voice.json</span>
+                <span>±10ms PRECISION ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s2-scrim" data-layout-ignore></div>
+    <div id="s2-flash" class="s2-flash" data-layout-ignore></div>
+  </div>
+
+  <script>
+    // Local clock: 0.00s = global 12.48s, duration = 5.42s (ends 17.90s)
+    // "drop your voiceover" = 1.20s, "and let Whisper" = 2.86s, "every single word" = 3.90s
+    const tl = gsap.timeline({ paused: true });
+
+    // Fast 0.15s slide-up arrival + badge pop
+    tl.fromTo(
+      "#s2-stage",
+      { y: 120, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.15, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#s2-badge",
+      { scale: 0.85 },
+      { scale: 1, duration: 0.12, ease: "back.out(1.7)" },
+      0.06
+    );
+
+    // Drop-in animation for voice.mp3 pill at 1.15s ("drop your voiceover")
+    tl.fromTo(
+      "#s2-file-pill",
+      { y: -48, scale: 0.85, opacity: 0.25 },
+      { y: 0, scale: 1, opacity: 1, duration: 0.24, ease: "back.out(1.6)" },
+      1.15
+    );
+    tl.fromTo(
+      "#s2-card",
+      { scale: 1 },
+      { scale: 1.05, duration: 2.6, ease: "none" },
+      0.15
+    );
+
+    // Hard cut to Beat 2 at 2.82s ("and let Whisper map every single word")
+    tl.set("#s2-drop-panel", { autoAlpha: 0 }, 2.82);
+    tl.set("#s2-whisper-panel", { autoAlpha: 1 }, 2.82);
+    tl.to("#s2-card", { scale: 1.08, duration: 0.14, ease: "power3.out" }, 2.82);
+
+    // Highlight word tokens synced to exact local Whisper timings!
+    const tokens = [
+      { id: "#s2-tok-1", t: 3.18, accent: "#00E5FF" },
+      { id: "#s2-tok-2", t: 3.30, accent: "#A3FF12" },
+      { id: "#s2-tok-3", t: 3.66, accent: "#00E5FF" },
+      { id: "#s2-tok-4", t: 3.90, accent: "#A3FF12" },
+      { id: "#s2-tok-5", t: 4.38, accent: "#00E5FF" },
+      { id: "#s2-tok-6", t: 4.78, accent: "#A3FF12" },
+    ];
+    tokens.forEach((tok) => {
+      tl.fromTo(
+        tok.id,
+        { scale: 0.88, opacity: 0.55 },
+        {
+          scale: 1.06,
+          opacity: 1,
+          borderColor: tok.accent,
+          backgroundColor: "rgba(0, 229, 255, 0.14)",
+          duration: 0.12,
+          ease: "back.out(1.7)",
+        },
+        tok.t
+      );
+      tl.to(tok.id, { scale: 1, duration: 0.14, ease: "power2.out" }, tok.t + 0.18);
+    });
+
+    // Fast 0.15s slide-up + flash out at 5.27s -> 5.42s
+    tl.to("#s2-stage", { y: -140, opacity: 0, duration: 0.15, ease: "power3.in" }, 5.25);
+    tl.fromTo("#s2-flash", { opacity: 0 }, { opacity: 0.6, duration: 0.08, ease: "power2.out" }, 5.29);
+    tl.to("#s2-flash", { opacity: 0, duration: 0.05, ease: "power2.in" }, 5.37);
+
+    window.__timelines["step2"] = tl;
+    tl.seek(0);
+  </script>
+</template>

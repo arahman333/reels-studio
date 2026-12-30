@@ -1,0 +1,14 @@
+{
+  "name": "reels-studio",
+  "version": "1.0.0",
+  "description": "Reels Studio workspace powered by HyperFrames, FFmpeg, Whisper, and Edge TTS",
+  "scripts": {
+    "render": "hyperframes render -o export/final.mp4",
+    "check": "hyperframes check",
+    "doctor": "hyperframes doctor"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "hyperframes": "^0.10.82"
+  }
+}

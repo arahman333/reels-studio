@@ -1,0 +1,339 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060913;
+      font-family: "Inter", sans-serif;
+      color: #ffffff;
+    }
+
+    .s1-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(0, 229, 255, 0.2) 0%, rgba(6, 9, 19, 0) 52%),
+        radial-gradient(circle at 75% 65%, rgba(56, 189, 248, 0.12) 0%, rgba(6, 9, 19, 0) 48%),
+        linear-gradient(180deg, #070c19 0%, #050811 100%);
+    }
+
+    .s1-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 54px 54px;
+      opacity: 0.7;
+    }
+
+    .s1-stage {
+      position: absolute;
+      inset: 0;
+    }
+
+    .s1-badge-wrap {
+      position: absolute;
+      top: 292px;
+      left: 120px;
+      right: 120px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .s1-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .s1-badge-step {
+      color: #00e5ff;
+    }
+
+    .s1-editor-wrap {
+      position: absolute;
+      top: 392px;
+      left: 120px;
+      width: 840px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .s1-editor {
+      width: 800px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.75), 0 0 42px rgba(0, 229, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .s1-tabbar {
+      height: 52px;
+      padding: 0 22px;
+      background: rgba(2, 6, 23, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .s1-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #00e5ff;
+    }
+
+    .s1-lock-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(163, 255, 18, 0.16);
+      border: 1px solid rgba(163, 255, 18, 0.55);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #a3ff12;
+      opacity: 0;
+    }
+
+    .s1-code {
+      padding: 26px 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .s1-rule-card {
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .s1-rule-card.active-cyan {
+      border-color: rgba(0, 229, 255, 0.5);
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    .s1-rule-key {
+      font-size: 18px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .s1-rule-val {
+      font-family: "Inter", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .s1-chip {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      font-size: 18px;
+      font-weight: 700;
+      color: #00e5ff;
+    }
+
+    .s1-swatches {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .s1-swatch {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .s1-footer-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 18px;
+      color: #cbd5e1;
+    }
+
+    .s1-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1080px;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(5, 8, 17, 0) 0%, rgba(5, 8, 17, 0.5) 45%, rgba(5, 8, 17, 0.65) 100%);
+      pointer-events: none;
+    }
+
+    .s1-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(163, 255, 18, 0.2);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step1" data-width="1080" data-height="1920">
+    <div class="s1-bg" data-layout-ignore></div>
+    <div class="s1-grid" data-layout-ignore></div>
+
+    <div id="s1-stage" class="s1-stage">
+      <div class="s1-badge-wrap">
+        <div id="s1-badge" class="s1-badge">
+          <span class="s1-badge-step">STEP 01</span>
+          <span>style-sheet.md</span>
+        </div>
+      </div>
+
+      <div class="s1-editor-wrap">
+        <div id="s1-editor" class="s1-editor">
+          <div class="s1-tabbar">
+            <div class="s1-tab">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              <span>style-sheet.md</span>
+            </div>
+            <div id="s1-lock-pill" class="s1-lock-pill">LOCKED ✓</div>
+          </div>
+          <div class="s1-code">
+            <div id="s1-rule-pacing" class="s1-rule-card">
+              <div>
+                <div class="s1-rule-key">01 · Motion Pacing</div>
+                <div class="s1-rule-val">Hard Cuts Every 1.5s–2.5s</div>
+              </div>
+              <div class="s1-chip">30 FPS</div>
+            </div>
+
+            <div id="s1-rule-fonts" class="s1-rule-card">
+              <div>
+                <div class="s1-rule-key">02 · Typography</div>
+                <div class="s1-rule-val">Montserrat Black · 1–3 Words</div>
+              </div>
+              <div class="s1-chip">900 WT</div>
+            </div>
+
+            <div id="s1-rule-colors" class="s1-rule-card">
+              <div>
+                <div class="s1-rule-key">03 · Color System</div>
+                <div class="s1-rule-val">Dark Tech + Neon Highlights</div>
+              </div>
+              <div class="s1-swatches">
+                <span class="s1-swatch" style="background:#0F172A"></span>
+                <span class="s1-swatch" style="background:#00E5FF;box-shadow:0 0 16px rgba(0,229,255,0.6)"></span>
+                <span class="s1-swatch" style="background:#A3FF12;box-shadow:0 0 16px rgba(163,255,18,0.6)"></span>
+              </div>
+            </div>
+
+            <div id="s1-footer" class="s1-footer-note">
+              <span>Permanent rule enforced on every render</span>
+              <span style="color:#a3ff12;font-weight:700">9:16 SAFE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s1-scrim" data-layout-ignore></div>
+    <div id="s1-flash" class="s1-flash" data-layout-ignore></div>
+  </div>
+
+  <script>
+    // Local clock: 0.00s = global 7.55s, duration = 4.93s (ends 12.48s)
+    // "Step one" = 0.11s, "pacing" = 1.43s, "fonts" = 2.13s, "colors" = 2.93s, "single style sheet" = 3.65s
+    const tl = gsap.timeline({ paused: true });
+
+    // Fast 0.15s slide-up arrival + badge pop
+    tl.fromTo(
+      "#s1-stage",
+      { y: 120, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.15, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#s1-badge",
+      { scale: 0.85 },
+      { scale: 1, duration: 0.12, ease: "back.out(1.7)" },
+      0.06
+    );
+
+    // Subtle slow push-in (1.0 -> 1.05) across Beat 1 (0.15s -> 2.65s)
+    tl.fromTo("#s1-editor", { scale: 1 }, { scale: 1.05, duration: 2.5, ease: "none" }, 0.15);
+
+    // Rule 1 highlight on "pacing" (1.25s)
+    tl.fromTo(
+      "#s1-rule-pacing",
+      { scale: 0.94, borderColor: "rgba(148,163,184,0.16)" },
+      { scale: 1.02, borderColor: "rgba(0,229,255,0.75)", backgroundColor: "rgba(0,229,255,0.12)", duration: 0.12, ease: "back.out(1.6)" },
+      1.25
+    );
+    tl.to("#s1-rule-pacing", { scale: 1, duration: 0.16, ease: "power2.out" }, 1.45);
+
+    // Rule 2 highlight on "fonts" (2.05s)
+    tl.fromTo(
+      "#s1-rule-fonts",
+      { scale: 0.94, borderColor: "rgba(148,163,184,0.16)" },
+      { scale: 1.02, borderColor: "rgba(0,229,255,0.75)", backgroundColor: "rgba(0,229,255,0.12)", duration: 0.12, ease: "back.out(1.6)" },
+      2.05
+    );
+    tl.to("#s1-rule-fonts", { scale: 1, duration: 0.16, ease: "power2.out" }, 2.25);
+
+    // Beat 2 punch-in cut at 2.75s ("and colors into a single style sheet")
+    tl.to("#s1-editor", { scale: 1.08, y: -18, duration: 0.16, ease: "power3.out" }, 2.75);
+    tl.fromTo(
+      "#s1-rule-colors",
+      { scale: 0.94, borderColor: "rgba(148,163,184,0.16)" },
+      { scale: 1.03, borderColor: "rgba(163,255,18,0.8)", backgroundColor: "rgba(163,255,18,0.12)", duration: 0.12, ease: "back.out(1.7)" },
+      2.88
+    );
+    tl.to("#s1-rule-colors", { scale: 1, duration: 0.16, ease: "power2.out" }, 3.12);
+
+    // LOCKED pill pops in on "single style sheet" (3.75s)
+    tl.fromTo(
+      "#s1-lock-pill",
+      { scale: 0.75, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(1.8)" },
+      3.75
+    );
+
+    // Fast 0.15s slide-up + flash out at 4.78s -> 4.93s
+    tl.to("#s1-stage", { y: -140, opacity: 0, duration: 0.15, ease: "power3.in" }, 4.76);
+    tl.fromTo("#s1-flash", { opacity: 0 }, { opacity: 0.6, duration: 0.08, ease: "power2.out" }, 4.8);
+    tl.to("#s1-flash", { opacity: 0, duration: 0.05, ease: "power2.in" }, 4.88);
+
+    window.__timelines["step1"] = tl;
+    tl.seek(0);
+  </script>
+</template>

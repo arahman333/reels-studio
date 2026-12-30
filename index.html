@@ -1,0 +1,289 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"hookTitle","type":"string","label":"Hook Title","default":"I Automated My Reels in 3 Steps"},
+    {"id":"ctaText","type":"string","label":"End CTA","default":"Comment \u0027STUDIO\u0027 for the setup prompt"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Reels Studio — I Automated My Reels in 3 Steps</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #060913;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .scene-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+      .captions-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="34.4"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Lane 0: 5 Back-to-Back Vertical Scenes -->
+      <div
+        id="hook"
+        class="clip scene-layer"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="7.55"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="step1"
+        class="clip scene-layer"
+        data-composition-id="step1"
+        data-composition-src="compositions/step1.html"
+        data-start="7.55"
+        data-duration="4.93"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="step2"
+        class="clip scene-layer"
+        data-composition-id="step2"
+        data-composition-src="compositions/step2.html"
+        data-start="12.48"
+        data-duration="5.42"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="step3"
+        class="clip scene-layer"
+        data-composition-id="step3"
+        data-composition-src="compositions/step3.html"
+        data-start="17.9"
+        data-duration="9.15"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="cta"
+        class="clip scene-layer"
+        data-composition-id="cta"
+        data-composition-src="compositions/cta.html"
+        data-start="27.05"
+        data-duration="7.35"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Lane 1: Word-Level Whisper Captions Overlay -->
+      <div
+        id="captions"
+        class="clip captions-layer"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="34.4"
+        data-track-index="1"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Lane 2: Primary Voiceover (-14 LUFS normalized) -->
+      <audio
+        id="voiceover"
+        class="clip"
+        src="assets/audio/voice.mp3"
+        data-start="0"
+        data-duration="33.744"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+
+      <!-- Lane 3: Subtle Electronic/Lo-Fi Tech Beat (-24 dB under speech) -->
+      <audio
+        id="bgm-tech"
+        class="clip"
+        src="assets/audio/bgm-tech.mp3"
+        data-start="0"
+        data-duration="34.4"
+        data-track-index="3"
+        data-volume="0.065"
+        data-fade-in="0.25"
+        data-fade-out="1.2"
+      ></audio>
+
+      <!-- Lane 4: Section Whooshes (-14 dB) & Step/Key Pop SFX (-16 dB) -->
+      <audio
+        id="sfx-pop-hook"
+        class="clip"
+        src="assets/sfx/pop.mp3"
+        data-start="0.04"
+        data-duration="0.45"
+        data-track-index="4"
+        data-volume="0.16"
+      ></audio>
+
+      <audio
+        id="sfx-pop-stack"
+        class="clip"
+        src="assets/sfx/pop.mp3"
+        data-start="3.32"
+        data-duration="0.45"
+        data-track-index="4"
+        data-volume="0.16"
+      ></audio>
+
+      <audio
+        id="sfx-whoosh-s1"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="7.38"
+        data-duration="0.55"
+        data-track-index="4"
+        data-volume="0.2"
+      ></audio>
+
+      <audio
+        id="sfx-click-lock"
+        class="clip"
+        src="assets/sfx/click-soft.mp3"
+        data-start="11.3"
+        data-duration="0.35"
+        data-track-index="4"
+        data-volume="0.16"
+      ></audio>
+
+      <audio
+        id="sfx-whoosh-s2"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="12.33"
+        data-duration="0.55"
+        data-track-index="4"
+        data-volume="0.2"
+      ></audio>
+
+      <audio
+        id="sfx-pop-whisper"
+        class="clip"
+        src="assets/sfx/pop.mp3"
+        data-start="15.3"
+        data-duration="0.45"
+        data-track-index="4"
+        data-volume="0.16"
+      ></audio>
+
+      <audio
+        id="sfx-whoosh-s3"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="17.75"
+        data-duration="0.55"
+        data-track-index="4"
+        data-volume="0.2"
+      ></audio>
+
+      <audio
+        id="sfx-click-cmd"
+        class="clip"
+        src="assets/sfx/click-soft.mp3"
+        data-start="20.05"
+        data-duration="0.35"
+        data-track-index="4"
+        data-volume="0.16"
+      ></audio>
+
+      <audio
+        id="sfx-ping-export"
+        class="clip"
+        src="assets/sfx/ping.mp3"
+        data-start="24.95"
+        data-duration="1.0"
+        data-track-index="4"
+        data-volume="0.16"
+      ></audio>
+
+      <audio
+        id="sfx-whoosh-cta"
+        class="clip"
+        src="assets/sfx/whoosh.mp3"
+        data-start="26.9"
+        data-duration="0.55"
+        data-track-index="4"
+        data-volume="0.2"
+      ></audio>
+
+      <audio
+        id="sfx-pop-cta"
+        class="clip"
+        src="assets/sfx/pop.mp3"
+        data-start="30.78"
+        data-duration="0.45"
+        data-track-index="4"
+        data-volume="0.16"
+      ></audio>
+
+      <audio
+        id="sfx-ping-cta"
+        class="clip"
+        src="assets/sfx/ping.mp3"
+        data-start="31.55"
+        data-duration="1.0"
+        data-track-index="4"
+        data-volume="0.16"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
